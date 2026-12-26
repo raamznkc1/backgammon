@@ -1,5 +1,5 @@
 // Önce ağ, olmazsa kayıtlı kopya: güncellemeler hemen gelir, oyun çevrimdışı da açılır.
-const CACHE = 'tavla-1';
+const CACHE = 'tavla-2';
 const FILES = [
   './', 'style.css', 'manifest.webmanifest', 'icons/icon-192.png',
   'js/app.js', 'js/engine.js', 'js/view.js', 'js/textures.js', 'js/sound.js', 'js/net.js',

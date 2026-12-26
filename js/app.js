@@ -376,10 +376,19 @@ $('share').addEventListener('click', share);
 $('cancel').addEventListener('click', () => leave());
 $('menu').addEventListener('cancel', (event) => event.preventDefault());
 
-export const view = createView($('board'), {
-  onTap: tap,
-  insets: () => ({ top: $('top').offsetHeight, bottom: $('bottom').offsetHeight }),
-});
+function buildView() {
+  try {
+    return createView($('board'), {
+      onTap: tap,
+      insets: () => ({ top: $('top').offsetHeight, bottom: $('bottom').offsetHeight }),
+    });
+  } catch (error) {
+    $('home').innerHTML = '<h2>Tahta açılamadı</h2><p>Bu tarayıcıda 3D grafik (WebGL) kapalı veya desteklenmiyor. Chrome ya da Safari’nin güncel sürümüyle dene.</p>';
+    $('menu').showModal();
+    throw error;
+  }
+}
+export const view = buildView();
 renderSound();
 
 const invite = cleanCode(new URLSearchParams(location.hash.slice(1)).get('oda') ?? '');
