@@ -332,6 +332,8 @@ export function createView(canvas, { onTap, insets }) {
     })));
   }
 
+  let facing = 1; // siyah için -1: tahta karşı taraftan görünür
+
   // --- Kamera: arayüzden kalan alana tahtayı sığdırır ---
   function fit() {
     const w = innerWidth, h = innerHeight, { top, bottom } = insets();
@@ -340,14 +342,14 @@ export function createView(canvas, { onTap, insets }) {
     camera.clearViewOffset();
     const roomY = (h - top - bottom) / h, roomX = 1 - 8 / w;
     const X = INNER + RIM, Z = TRAY_Z + 0.6;
-    const corners = [[-X, HALF + RIM], [X, Z], [-X, -HALF - RIM], [X, -Z]].map(([x, z]) => new THREE.Vector3(x, 0.4, z));
+    const corners = [[-X, HALF + RIM], [X, Z], [-X, -HALF - RIM], [X, -Z]].map(([x, z]) => new THREE.Vector3(x * facing, 0.4, z * facing));
     const tilt = THREE.MathUtils.degToRad(25), p = new THREE.Vector3();
     let near = 10, far = 150, center = 0;
     for (let i = 0; i < 30; i++) {
       const dist = (near + far) / 2;
       let maxX = 0, lo = 0, hi = 0;
       for (let k = 0; k < 4; k++) {
-        camera.position.set(0, Math.cos(tilt) * dist, center + Math.sin(tilt) * dist);
+        camera.position.set(0, Math.cos(tilt) * dist, center + facing * Math.sin(tilt) * dist);
         camera.lookAt(0, 0, center);
         camera.updateMatrixWorld();
         camera.updateProjectionMatrix();
@@ -356,7 +358,7 @@ export function createView(canvas, { onTap, insets }) {
           p.copy(c).project(camera);
           maxX = Math.max(maxX, Math.abs(p.x)); lo = Math.min(lo, p.y); hi = Math.max(hi, p.y);
         }
-        center -= ((lo + hi) / 2) * dist * 0.25;
+        center -= facing * ((lo + hi) / 2) * dist * 0.25;
       }
       if (maxX <= roomX && hi - lo <= 2 * roomY) far = dist; else near = dist;
     }
@@ -366,6 +368,13 @@ export function createView(canvas, { onTap, insets }) {
   new ResizeObserver(fit).observe(document.documentElement);
   document.fonts?.ready.then(fit);
   fit();
+
+  function face(player) {
+    const next = player === 0 ? 1 : -1;
+    if (next === facing) return;
+    facing = next;
+    fit();
+  }
 
   // --- Dokunma ---
   let valid = new Set();
@@ -382,5 +391,5 @@ export function createView(canvas, { onTap, insets }) {
     onTap(near && near.d < 0.95 ? near.place : null);
   });
 
-  return { show, showDice, throwDice, fit, camera, slot };
+  return { show, showDice, throwDice, face, camera, slot };
 }

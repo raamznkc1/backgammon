@@ -1,6 +1,6 @@
 # Tavla
 
-İki kişilik tavla. Tarayıcıda çalışır, kurulum veya derleme gerektirmez.
+İki kişilik 3D tavla. Aynı telefonda veya oda koduyla online oynanır. Tarayıcıda çalışır, kurulum veya derleme gerektirmez.
 
 ## Çalıştırma
 
@@ -16,14 +16,15 @@ npm test    # kural testleri (Node 20+)
 - Mümkünse bütün zarlar oynanır. Yalnızca biri oynanabiliyorsa büyük olan oynanır.
 - Normal galibiyet 1, mars 2 puan. 5 puana ulaşan maçı kazanır.
 
-## Yol haritası
+## Online oyun
 
-- [x] Kural motoru ve aynı telefonda iki kişilik oyun
-- [x] 3D tahta, zar ve pul animasyonları, ses
-- [ ] Telefona yükleme (PWA) ve GitHub Pages
-- [ ] Oda koduyla online oyun
-- [ ] İsimler, emoji, toplam skor
+Bir kişi oda kurar, diğeri 5 karakterlik kodla katılır. Telefonlar WebRTC ile doğrudan bağlanır; PeerJS'in ücretsiz sunucusu yalnızca tarafları buluşturur. Oyun iki telefonda da saklanır, bağlantı kopunca kendiliğinden yeniden bağlanır.
+
+## Telefona yükleme
+
+- iPhone: Safari'de aç, Paylaş, Ana Ekrana Ekle
+- Android: Chrome'da aç, menü, Ana ekrana ekle
 
 ## Kullanılanlar
 
-Three.js (MIT) ve Yeseva One yazı tipi (OFL). Lisansları yanlarında.
+Three.js (MIT), PeerJS (MIT) ve Yeseva One yazı tipi (OFL). Lisansları yanlarında.

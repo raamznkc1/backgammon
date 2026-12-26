@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e0705">
+<meta name="description" content="Oda koduyla iki kişilik 3D tavla">
+<meta name="apple-mobile-web-app-title" content="Tavla">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Tavla</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,28 +18,52 @@
 <canvas id="board" role="img" aria-label="Tavla tahtası"></canvas>
 
 <header id="top">
-  <div class="player" id="player1"></div>
+  <div id="player-top"><i></i><b></b><span></span><strong></strong></div>
   <button class="icon" id="sound" type="button"></button>
-  <button class="icon" id="reset" type="button" aria-label="Maçı sıfırla">
-    <svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4"/></svg>
+  <button class="icon" id="options" type="button" aria-label="Seçenekler">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
 </header>
 
 <footer id="bottom">
   <p id="message" aria-live="polite"></p>
-  <div class="player" id="player0"></div>
+  <div id="player-bottom"><i></i><b></b><span></span><strong></strong></div>
   <div class="actions">
     <button id="undo" type="button">Geri al</button>
     <button id="main" type="button"></button>
   </div>
 </footer>
 
-<dialog id="confirm">
-  <h2>Maç sıfırlansın mı?</h2>
-  <p>Skor ve tahtadaki oyun silinir.</p>
+<dialog id="menu" aria-label="Ana menü">
+  <div id="home">
+    <h1>Tavla</h1>
+    <label for="name">Adın</label>
+    <input id="name" maxlength="14" autocomplete="given-name" enterkeyhint="done">
+    <button id="create" class="primary" type="button">Oda kur</button>
+    <form id="join">
+      <label for="code">Oda kodu</label>
+      <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
+      <button type="submit">Katıl</button>
+    </form>
+    <p id="menu-note" role="status"></p>
+    <button id="local" class="plain" type="button">Aynı telefonda oyna</button>
+  </div>
+  <div id="waiting" hidden>
+    <h2 id="wait-title"></h2>
+    <output id="wait-code"></output>
+    <p id="wait-note" role="status"></p>
+    <button id="share" class="primary" type="button"></button>
+    <button id="cancel" class="plain" type="button">Vazgeç</button>
+  </div>
+</dialog>
+
+<dialog id="confirm" aria-label="Seçenekler">
+  <h2>Seçenekler</h2>
+  <p id="confirm-text"></p>
   <form method="dialog">
-    <button value="">Oyuna dön</button>
-    <button value="yes" class="primary">Sıfırla</button>
+    <button value="" class="primary">Oyuna dön</button>
+    <button value="reset">Maçı sıfırla</button>
+    <button value="exit" id="exit"></button>
   </form>
 </dialog>
 <script type="module" src="js/app.js"></script>
